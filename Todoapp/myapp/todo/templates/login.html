@@ -1,0 +1,60 @@
+<html>
+<head>
+    <style>
+     body{
+        background-color: rgb(206, 255, 127);
+        height:100vh;
+        display:flex;
+        justify-content: center;
+        align-items: center;
+     }
+     .register-box{
+        background-color: rgb(233, 233, 233);
+        padding: 2rem;
+        border-radius: 5rem;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        width: 100%;
+        max-width: 500px;
+     }
+     input[type="email"],
+     input[type="password"]{
+        padding: 10px;
+        width: 500px;
+        border:2px solid black;
+        border-radius: 3px;
+        margin-bottom: 5px;
+        font-size: 16px;
+     }
+     button{
+        padding: 10px 20px;
+        background-color:green;
+        color:aquamarine;
+        width:100% ;
+        max-width:500px ;
+        border-radius:5px;
+        font-size:16px;
+        cursor:pointer;
+     }
+     button:hover{
+        background-color: blueviolet;
+        color:black;
+     }
+    </style>
+</head>
+<body>
+    <div class="register-box">
+    <form id="RegisterForm" method="POST">
+      {% csrf_token%}
+        <h1 style="color:blue">LoginForm</h1>
+        <input type="text" name="username"  placeholder="Enter username"><br/>
+        <input type="password" name="password" placeholder="Enter your password"><br/>
+        <button type="submit">Login</button>
+        {%if error %}
+        <div style="color:blueviolet;font-size:16px;">  {{ error }}</div>
+        {% endif %}
+    </form>
+    <a href="{% url 'register' %}">
+        New User! SignUp</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<html>
+<head>
+    <style>
+     body{
+        background-color: rgb(243, 246, 239);
+        height:100vh;
+        display:flex;
+        justify-content: center;
+        align-items: center;
+     }
+     .register-box{
+        background-color: rgb(233, 233, 233);
+        padding: 2rem;
+        border-radius: 5rem;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        width: 100%;
+        max-width: 500px;
+     }
+     input[type="text"],
+     input[type="email"],
+     input[type="password"],
+     input[type="cpassword"]
+     {
+        padding: 10px;
+        width: 500px;
+        border:2px solid black;
+        border-radius: 3px;
+        margin-bottom: 5px;
+        font-size: 16px;
+     }
+     button{
+        padding: 10px 20px;
+        background-color:rgb(244, 245, 244);
+        color:rgb(214, 231, 226);
+        width:100% ;
+        max-width:500px ;
+        border-radius:5px;
+        font-size:16px;
+        cursor:pointer;
+     }
+     button:hover{
+        background-color: rgb(200, 195, 205);
+        color:black;
+     }
+    </style>
+</head>
+<body>
+    <div class="register-box">
+    <form id="RegisterForm" method="POST">
+        {% csrf_token %}
+        <h1 style="color:blue">RegisterForm</h1>
+        <input type="text" name="name" placeholder="Enter your name"><br/>
+        <input type="email" name="emailid"  placeholder="Enter email id"><br/>
+        <input type="password" name="password" placeholder="Enter your password"><br/>
+        <input type="password" name="cpassword" placeholder="Enter your confomation password"><br/>
+        <button type="submit">Register</button>
+        {% if error %}
+        <div style="color: red;font-size:16px;">{{error}}</div>
+        {%endif %} 
+    </form>
+    <a href="{ % url 'login' %}" style="text-decoration: none;color: blue;font-size: 20px;">
+        Registered successfully!</a>
+        
+    </div>
+</body>
+</html>
